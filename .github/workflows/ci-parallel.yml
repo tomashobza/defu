@@ -1,0 +1,22 @@
+# bench: same commands as ci.yml, one job per command, so it runs side by side like the CF pipeline
+name: ci-parallel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: ["pnpm lint", "pnpm build", "pnpm test:types", "pnpm vitest --coverage"]
+    steps:
+      - uses: actions/checkout@v6
+      - run: corepack enable
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: "pnpm"
+      - run: pnpm install
+      - run: ${{ matrix.cmd }}
