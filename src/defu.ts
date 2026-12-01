@@ -69,4 +69,4 @@ export const defuArrayFn = createDefu((object, key, currentValue) => {
 });
 
 export type { Defu, DefuFn, DefuInstance } from "./types";
-// bench 1796090485912 code-change 3
+// bench 1796090592013 code-change 4
